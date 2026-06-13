@@ -1,0 +1,180 @@
+/* 
+COMO TRABAJAMOS CON CSS
+selector {
+  propiedad: valor;
+}
+
+Objetivos:
+-font-family -->Google fonts / @font-face
+-Color
+-Font-size / weight / style -->unidad de medida: px
+-Text-decoration / text-align
+-List-style
+-Background-image / position / size
+-width/ height
+-Diferencia entre por ej : section .rojo{} y section.rojo{}
+*/
+
+
+/* GOOGLE FONTS */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* FONT FACE uso de tipografia descargada */
+@font-face {
+    font-family: "Boston Traffic";
+    src: url(../assets/fonts/boston_traffic.ttf);
+}
+
+/* RESETEO con selector universal, aplica estilos a cada uno de los elementos de los html se recomienda solo para reseteo  */
+*{
+    padding: 0;
+    margin: 0;
+}
+
+
+ul {
+    list-style: none;/* saca bullets de lista */
+}
+/* aplica a todos los enlaces dentro de items de lista */
+li>a{
+    color: black; /* saca color por default de enlace */
+    text-decoration: none; /* saca subrayado por default enlaces */
+    font-size: 15px;
+}
+
+/* HERENCIA al aplicarla en la etiqueta body afecta a todos los elementos de todos los html */
+body {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400; 
+}
+
+a{
+    text-decoration: none;
+    color: #DFB88B
+}
+
+/* CASCADA siempre va a prevalecer lo que esta en ultimo lugar, en este caso a misma propiedad en el mismo elemento va a aplicar color blue violet */
+h1 {
+  color: rgba(52, 180, 59, 0.721);
+}
+
+h1 {
+    color: blueviolet;
+  }
+
+.h1{
+    color: rgb(224, 40, 141);
+} 
+
+ #h1 {
+    color: rgb(0, 255, 85)
+} 
+/* estilo por ID, es identificador unico es decir solo puedo tener 1 id no lo puedo reutilizar. El id tiene mas peso que la clase */
+#fondoPrincipal {
+    background-color: black;
+}
+
+
+/* ESPECIFICIDAD = estoy marcando especificamente estos estilos a la clase que esta dentro del id fondoPrincipal*/
+
+#fondoPrincipal .marianela{ 
+    color: #905D23;
+    text-align: center;
+    font-size: 50px;
+    font-weight: 300;
+}
+
+/* estilos por CLASE puedo colocar muchas clases a un mismo elemento, solo aplica a los elementos que tengan esa clase La clase tiene mas peso que la etiqueta. REUTILIZABLE */
+
+#fondoPrincipal .heroSection {
+    
+    background-image: url(../assets/img/hero-img.webp);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    height: 450px;
+}
+
+#fondoPrincipal .heroSection .heroTxt{
+    font-size: 25px;
+    font-weight: 600;
+    font-style: italic;
+    background-color: rgba(247, 205, 155, 0.61);
+    width: 50%;
+    height: fit-content
+}
+
+/* lo dejo sin especificidad porque lo reutilizo en diferentes elementos */
+.txtMayuscula{
+    text-transform: uppercase;
+    /* cambio a mayusculas */
+}
+
+.subrayado{
+    text-decoration:red 4px underline;
+}
+
+img{
+    width: 50%
+}
+
+
+.logo{
+    width: 50px
+}
+
+/* la imagen se adapta a su contenedor ocupa el 100% de esos 50px */
+.logo img {
+    width: 100%;
+}
+
+/* header y footer tienen el mismo fondo */
+header, footer{
+    background-color: #F5F5F5;
+}
+
+/* USO ETIQUETA SPAN  */
+.marianela span{
+    font-weight: 600;
+    color:rgb(187, 161, 16);
+}
+
+.copy{
+    font-size: 15px;
+    text-align: center;
+}
+
+.fa-brands{
+    font-size: 20px;
+}
+
+.whatsapp{
+    font-size: 45px;
+    color: green;  
+}
+
+.enviar{
+        background-color: rgb(222 8 126 / 90%);
+}
+
+.contenedorCursos img{
+    width: 350px;
+}
+
+.contenedorSobremi img{
+    width: 400px;
+}
+
+.videoPortfolio{
+    width: 500px;
+}
+
+.iframePortfolio{
+    width: 700px;
+}
+
+.iframePortfolio iframe{
+    width: 100%;
+}
+
+
